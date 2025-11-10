@@ -1,45 +1,25 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import { NavigationContainer } from "@react-navigation/native";
+import AppRoutes from "./src/navigation/AppRoutes";
+import { useEffect } from "react";
+import BootSplash from "react-native-bootsplash"
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+export default function App (){
+  useEffect(() => {
+    const init = async () => {
+      //@ts-ignore
+       await new Promise(resolve => setTimeout(resolve, 2000)); 
+    };
 
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
+    init().catch(console.error).finally(async() =>{
+      await BootSplash.hide({fade:true});
+      console.log("BootSplash has been hiddin successful")
+    });
+  },[]);
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
-
-export default App;
+  return(
+     <NavigationContainer>
+       <AppRoutes/>
+     </NavigationContainer>
+   );
+  }
