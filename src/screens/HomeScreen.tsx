@@ -1,18 +1,29 @@
-import {Text,View, StyleSheet} from 'react-native'
+import {Text,View, StyleSheet,ScrollView } from 'react-native'
+import CarouselSlider from '../components/CarouselSlider';
 export function HomeScreen(){
     return(
-    <View style={styles.screen}>
-        <Text>Welcome to Home Screen</Text>
-    </View>
+   <ScrollView style={styles.container} contentContainerStyle={styles.content}>
+      <CarouselSlider />
+      <Text style={styles.text}>Welcome to Home Screen</Text>
+    </ScrollView>
 );
 }
 
 
 const styles = StyleSheet.create({
-  screen: {
+  container: {
     flex: 1,
-    justifyContent: "center",
+    backgroundColor: "#fff",
+  },
+  content: {
     alignItems: "center",
+    paddingVertical: 20,
+  },
+  text: {
+    marginTop: 20,
+    fontSize: 18,
+    fontWeight: "bold",
+    color: "black",
   },
   
 });

@@ -6,6 +6,7 @@ import { RefurbishedScreen } from '../screens/RefurbishedScreen';
 import { AccessoriesScreen } from '../screens/AccessoriesScreen';
 import { ProfileScreen } from '../screens/ProfileScreen';
 import CoustomAppBar from './coustomAppBar';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 
 
@@ -23,15 +24,15 @@ export default function BottomNavBar() {
   return (
     <>
     <StatusBar hidden={true} />
-     <View style={{flex:1}}>
+     <SafeAreaView style={{flex:1, backgroundColor: 'white'}}>
       <CoustomAppBar title="PhoneCare"/> 
-    <Tab.Navigator
-      screenOptions={({ route }) => ({
-        headerShown: false,
-        tabBarActiveTintColor: "#04CEF7",
+      <Tab.Navigator
+         screenOptions={({ route }) => ({
+         headerShown: false,
+         tabBarActiveTintColor: "#04CEF7",
         
-        tabBarInactiveTintColor: "gray",
-        tabBarIcon: ({ color, size }) => {
+         tabBarInactiveTintColor: "gray",
+         tabBarIcon: ({ color, size }) => {
           let iconName: string = "";
 
           switch (route.name) {
@@ -57,7 +58,7 @@ export default function BottomNavBar() {
       <Tab.Screen name="Accessories" component={AccessoriesScreen} />
       <Tab.Screen name="Profile" component={ProfileScreen} />
     </Tab.Navigator>
-    </View>
+    </SafeAreaView>
      </>
   );
 }
